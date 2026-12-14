@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "group.lahat.pro/lahat-pro",
+  "title": "Lahat Pro — custom wardrobes",
+  "description": "Design a custom built-in wardrobe in Israel, get a price estimate in shekels and a link. No key.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pro.lahat.group/mcp"
+    }
+  ]
+}
