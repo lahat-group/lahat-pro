@@ -1,0 +1,26 @@
+{
+  "name": "lahat-pro",
+  "displayName": "Lahat Pro",
+  "version": "2.3.2",
+  "description": "Lahat Pro wardrobe CLI: design, validate, estimate and share a wardrobe without an account; save, price and quote with one.",
+  "author": {
+    "name": "Lahat Pro",
+    "email": "office@lahat.group",
+    "url": "https://pro.lahat.group/"
+  },
+  "homepage": "https://pro.lahat.group/developers/cli/",
+  "repository": "https://github.com/lahat-group/lahat-pro",
+  "license": "MIT",
+  "keywords": [
+    "lahat-pro",
+    "wardrobe",
+    "closet",
+    "custom-furniture",
+    "israel",
+    "ai-agent",
+    "agent-skills",
+    "claude-skill",
+    "mcp",
+    "cli"
+  ]
+}
