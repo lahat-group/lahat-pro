@@ -10,7 +10,7 @@
       "name": "lahat-pro",
       "source": "./",
       "description": "Lahat Pro wardrobe CLI: design, validate, estimate and share a wardrobe without an account; save, price and quote with one.",
-      "version": "2.3.2",
+      "version": "2.3.4",
       "category": "productivity"
     }
   ]

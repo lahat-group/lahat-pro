@@ -157,7 +157,9 @@ edit a config by hand.
   `"ledControl": "sensor"` (volumetric sensor), an open column → `"ledControl": "remote"`. A
   wardrobe with both gets both, each column by its own doors.
 - **Glass / mirror doors** go on **every** door unless the user names columns (never on an
-  open column or the L's covered column). Glass with no details → a black Quadro frame with
+  open column). In an **L or U** every front is **Pharma** (Quadro is not allowed there; a stored Quadro front is
+  read as Pharma, gold as black): glass with no details → a black Pharma frame with clear glass. On the L's / U's covered column
+  the front frames the opening door only (the hidden part stays a board). Elsewhere glass with no details → a black Quadro frame with
   clear glass (`"doorFront": { "profile": "quadro", "colorId": "black-matte", "shadeId":
   "clear" }`); a mirror → a black Pharma frame with the regular mirror (`"profile": "pharma",
   "colorId": "black-matte", "shadeId": "mirror"`). A frame colour or glass type the user
@@ -425,7 +427,7 @@ with `lahat-pro prompt`, or edit a corner file you already have):
   column modules / doors / LED / materials, never the derived fields. To resize, `designs get <id> --config`,
   change `inputs`, `validate`, `price`, then `designs update`.
 - **The covered column** (run A's corner-end column, the one with `blindLeaf`) is partly hidden behind wall B:
-  two board doors, **shelves and a rail only** — no drawers, LED, glass, open, table, floating table or rotated. Run B's
+  two doors (the hidden one always a board), **shelves and a rail only** — no drawers, open, table, floating table or rotated; LED and a Pharma glass/mirror front on the opening door are allowed (none once its door is removed by `blindLeaf.openBay`; LED there takes `"remote"`). Run B's
   corner-end column is never table/rotated (it may be open; its filler stays). Depth B is 37–62 cm.
 - `validate` reports a corner's problems with paths like `runs[0].columns[1]…`; `describe` and `price` take
   the whole corner; `apply` / `designs create|update|duplicate` save it. Colour and handle ids are checked in
@@ -455,7 +457,7 @@ have (`designs get <id> --config`). Its top-level shape:
   optional (absent = the left wall's height) and at most `ceiling − 3`.
 - **Four layouts** (`covered.left` / `covered.right`): `side` = that side wall goes into the corner and has the covered
   column, `back` = the back wall does (a back wall can have two covered columns). A covered column holds shelves and a rail
-  only (two board doors, no drawers / LED / glass / open / table / rotated); the wall in front keeps its corner-end column doored or open, never a desk or rotated.
+  only (two doors, no drawers / open / table / rotated; LED and a Pharma front on the opening door are allowed); the wall in front keeps its corner-end column doored or open, never a desk or rotated.
 - **Rules:** the floor between the side walls (`wallBack − depthLeft − depthRight`) must be ≥ 110 cm (`u-clear-floor`: saved but
   not orderable); a covering wall's depth is 37–62 cm (`u-covered-range`); a wall too short for its run is refused (`400`,
   schema). No split column and no floating table in a U; it cannot be stacked. `validate` paths: `inputs.*` for those rules,
