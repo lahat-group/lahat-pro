@@ -44,7 +44,10 @@ include `staff:read` or `orders:transition`, the key belongs to office staff —
 A config names colours, a handle and (optionally) aluminium door fronts by **id**, and
 those ids are data that changes. `validate` and every save through your key **reject an
 id the catalog does not have** (`400 unknownCatalogIds`, naming the field) rather than
-quietly substituting a default colour. So before choosing one, read the live list:
+quietly substituting a default colour. Likewise every save and `quotations mint` through
+your key **rejects a design the editor would block** (`design_invalid`, listing the rules —
+the same report `validate` gives), so run `validate` and fix its errors before saving.
+Before choosing an id, read the live list:
 
 | Verb | Gives you |
 |---|---|
