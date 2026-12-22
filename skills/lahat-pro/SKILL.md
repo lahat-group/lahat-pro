@@ -254,6 +254,12 @@ the old config); the web app re-captures it on next view, and `lahat-pro designs
 - `lahat-pro designs duplicate <id> [--project <id>] [--name <name>] [service flags]` copies
   a design — into the same project, named `<name> עותק`, unless told otherwise. **Services
   are not copied**; pass the flags to set them on the copy. Prints the new id.
+- `lahat-pro designs move <id> --to <projectId>` **moves** a design (not a copy: same id,
+  services and pictures) into another project **of the same owner** — typically from a
+  designer's play room into a customer's project. Run it without `--to` first: it lists the
+  projects the design can go to (`(has an order)` ones refuse, `423`). An admin's key moves a
+  designer's design for them only with `staff:write`. Another owner's project answers
+  `409 different_owner`: a move never hands a design to another designer.
 - `lahat-pro designs delete <id> --yes` **archives** a design. There is no restore in the
   app, so it refuses without `--yes` — and you should only pass `--yes` when the user has
   clearly asked for this design to be deleted. A project with an order answers `423`.
