@@ -183,7 +183,7 @@ Saves nothing. Then: **show the user the assumptions and ask them to confirm** �
 What a description can ask for (anything else is ignored, and the assumptions say so):
 column hanging (tall / short / double, optionally a **pull-down rail**), drawers, LED, glass or
 mirror aluminium doors, an **open column**, a **rotated end unit** (יחידה מסובבת — first/last
-column, ≤ 60 cm, not against a wall), a **desk (table) column** with or without a drawer and
+column, 30–60 cm, not against a wall), a **desk (table) column** with or without a drawer and
 with 2, 3 or 4 shelves, a **floating table** (שולחן מרחף — a desk with no sides of its own, 60–200 cm,
 3 shelves, no drawer; between two ordinary columns or at an end against a wall), a **niche frame** (מסגרת נישה), **no sockel** ("בלי סוקל" — the wardrobe
 then stands on 1 cm feet) and an **air-condition top panel** (פאנל למזגן). The AC panel needs a
@@ -363,7 +363,7 @@ Optional features, each **absent when off — never write `false`**:
 - Floating table: `"table": { "drawer": false, "shelves": 2|3|4, "floating": true }` on an open column
   (`"open": true`, no doors) — the plate and shelves are fixed to the wall or to the neighbours, with no
   sides, top or back of its own. It is the one column allowed **60–200 cm** wide (every other column is
-  30–120). It must be a middle column with an ordinary column on each side, or the first/last column at an
+  20–120). It must be a middle column with an ordinary column on each side, or the first/last column at an
   end that stands **against a wall** (a free end, a niche frame, a table or rotated neighbour all fail
   `validate` with a `floating-table-*` error). No drawer. Give it `"widthLocked": true`, as the web wizard
   does, so a later width change never shrinks the plate. Not supported in an L-shaped corner. A `floating`
