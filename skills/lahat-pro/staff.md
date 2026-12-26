@@ -32,6 +32,7 @@ below answers `403` for it — don't try them.
 | `lahat-pro users by-phone <number>` | The account(s) whose **own** phone is that number (`+972…`, `05…`, `052-…` all match) |
 | `lahat-pro orders set-status <id> <status> [--dry-run] [--note <text>]` | **Office accounts only** (`orders:transition`, admin/support approvers). Moves the order one legal step: `paid`, `pending_measurement`, `sent_to_manufacturing`, `pending_assembly`, `provided` — never `cancelled`. Already there → "nothing changed"; an illegal step answers 409 with the reason (e.g. `pending_assembly` is only reachable from `in_manufacturing` when transport & installation was bought) — report that to a human, don't retry. `--dry-run` checks without changing; `--note` puts a receipt number on the order's history |
 | `lahat-pro orders set-delivery-date <id> <YYYY-MM-DD> [--dry-run] [--note <text>]` | **Office accounts only** (`orders:transition`). Moves the customer's **requested** delivery date, e.g. when they say "not ready, call me in two weeks"; an `immediate` order becomes scheduled. The date must be a business day (Sun–Thu, no holiday) at least 36 business days from today — a 400 names the `earliest` allowed date, offer that. Only until the order goes to the factory (`pending_payment_1`, `paid_1`, `pending_measurement`, `measured`); later answers 409 `delivery_date_locked`, so report it to a human and don't retry. Same date → "nothing changed". `--note` (what the customer said) goes on the order's date history and into the office email. **The office is emailed; the customer is not** — you tell the customer yourself |
+| `lahat-pro orders revise <id> [--dry-run] [--reason <text>] [--expected-revision <n>]` | **Office accounts only** (`orders:transition`). Pushes designs fixed after the measurement into the order — see *Fixing a wardrobe after measurement* below |
 
 `projects list` returns each project's **customer and owning designer inline** — so "who
 is the customer on each of this designer's projects" is one call with `--designer`, never
@@ -58,3 +59,25 @@ the same number use `lahat-pro projects list --phone <number>`.
 Anything under `/admin` (catalog, rates, users' roles, commissions), invitations and the
 manufacturing-files export stay in the web app — every agent key is barred from them
 (`403 agent_not_permitted`), whatever its scopes.
+
+## Fixing a wardrobe after measurement
+
+Only between payment 1 and the factory (`paid_1`, `pending_measurement`, `measured`), and only the
+wardrobe itself: you cannot add or remove a design or change services on an ordered project.
+Editing another user's design needs `staff:write` (`lahat-pro whoami --json`; log in again if missing).
+
+1. `lahat-pro orders get <orderId> --json` — note the design ids and `items[].config` (your undo copy).
+2. `lahat-pro designs get <designId> --config > d.json`, change only what was measured.
+3. `lahat-pro designs update <designId> --file d.json`
+4. `lahat-pro orders revise <orderId> --dry-run` — if it lists a changed design you did not edit, **stop**
+   and tell a human: someone else has a pending edit and revising would push it.
+5. `lahat-pro orders revise <orderId> --reason "<what the measurement showed>"`
+
+The order is updated at once. **If the answer says `CONTACT THE CUSTOMER` (or `OFFICE`, for a
+white-label order), report it to a human with the amounts** — the customer is not emailed
+automatically. A lost answer is safe to retry: it repeats the flag and creates no second revision.
+`409 revision_locked`, `design_set_changed` or `conversion_needs_office` need a human; do not retry.
+`409 stale_revision`: read the order again. `422 design_invalid`: fix the design it names.
+
+**Undo:** write the old config back with `designs update`, then revise again. If that answer says the
+price was held (`held`), the old price was **not** restored — tell a human.
